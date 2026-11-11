@@ -1,66 +1,99 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Paintylux
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+<img src="public/assets/logo-red.png" alt="Paintylux logo" width="240" />
 
-## About Laravel
+A custom website for **Paintylux**, a paint manufacturer, combining a company landing page and product catalog with a simple ordering system and an admin dashboard.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Built in 2023 by **Oscar Jiro Harlison**.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## What it does
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The site introduces the company and its products, then lets customers place orders without needing a separate storefront.
 
-## Learning Laravel
+### For customers
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Browse paint types, available colors, and product sizes/categories.
+- Choose a color, product category, and quantity, with prices calculated in the interface.
+- Add items to an order, adjust quantities, and submit it after signing in.
+- View submitted orders and their status from a personal account.
+- Explore a gallery of projects using Paintylux products.
+- Contact the company through a form or WhatsApp.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### For admins
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- View order summaries and track ongoing versus completed orders.
+- Review order details, quantities, weights, and totals; mark orders as completed.
+- Manage paint types, categories, colors, and pricing.
+- Add and manage project-gallery entries and images.
+- Read and manage customer messages.
+- Manage user accounts and admin access.
 
-## Laravel Sponsors
+**Order flow:** Product selection → cart → customer sign-in → order confirmation → admin dashboard.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+This is an **order-management website**, not a payment-processing storefront. Orders are recorded for the company to handle; there is no integrated online payment gateway.
 
-### Premium Partners
+## Built with
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+- **Backend:** PHP 8.1+, Laravel 10
+- **Interactive components:** Livewire 3 and Volt
+- **Frontend:** Laravel Blade, Tailwind CSS, Vite
+- **Database:** MySQL / MariaDB
+- **Authentication:** Laravel Breeze, with customer and admin roles
 
-## Contributing
+The customer-facing pages, forms, ordering workflow, and admin interface were custom built for this project.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Project structure
 
-## Code of Conduct
+| Path | Purpose |
+| --- | --- |
+| `routes/` | Customer, product, authentication, and admin routes |
+| `resources/views/` | Landing page, catalog, checkout, account pages, and admin UI |
+| `app/Models/` | Products, colors, orders, order details, projects, and users |
+| `app/Livewire/Forms/` | Contact, login, and registration forms |
+| `database/migrations/` | Database schema |
+| `dump.sql` | Original local development database snapshot |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Run locally
 
-## Security Vulnerabilities
+You'll need PHP, Composer, Node.js/npm, and a local MySQL or MariaDB database.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone https://github.com/oscarjiro/paintylux.git
+cd paintylux
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
 
-## License
+Create a local database, then update the `DB_*` settings in `.env` to match it.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+You can set up the database using **either**:
+
+- `php artisan migrate` for the schema alone (the Laravel seeder does not populate the product catalog), **or**
+- Import `dump.sql` into an empty local database to restore the original sample records and schema. Don't run migrations first if you're importing the full dump.
+
+Then link the public storage directory and start the development server:
+
+```bash
+php artisan storage:link
+npm run dev
+```
+
+In a second terminal:
+
+```bash
+php artisan serve
+```
+
+Open `http://localhost:8000`.
+
+**Local setup notes:** The SQL dump includes an example admin account and its password hash; don't reuse that account or its credentials for a public deployment. Product/project images referenced by the database may also need to be restored or re-uploaded if they aren't available in local storage.
+
+## Project status
+
+This repository preserves the original 2023 implementation. It hasn't been updated or verified against current dependency versions, so a fresh setup may need some adjustments.
+
+---
+
+Built by **Oscar Jiro Harlison**.
