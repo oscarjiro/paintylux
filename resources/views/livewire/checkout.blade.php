@@ -48,7 +48,12 @@ $updateQuantity = function ($id, $add) {
 };
 
 $delete = function ($id) {
-    OrderDetail::find($id)->delete();
+    $orderDetail = OrderDetail::find($id);
+    if (!$this->order || !$orderDetail || (int) $orderDetail->order_id !== (int) $this->order->id) {
+        return;
+    }
+
+    $orderDetail->delete();
     $this->order->getOrderDetails();
     $this->details = $this->order->orderDetails->get();
     $this->dispatch('order-updated');
